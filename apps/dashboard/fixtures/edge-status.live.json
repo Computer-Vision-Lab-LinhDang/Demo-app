@@ -1,0 +1,390 @@
+{
+    "collected_at": 1781626417.5170844,
+    "device_id": "binhan1-desktop",
+    "edge_store": {
+        "db_path": "/home/binhan1/fingerprint-edge-state-runtime-check/edge_store.sqlite3",
+        "enrollment_count": 0,
+        "error": null,
+        "exists": true,
+        "fingers": 0,
+        "latest_created_at": null,
+        "ok": true,
+        "state_dir": "/home/binhan1/fingerprint-edge-state-runtime-check",
+        "subjects": 0
+    },
+    "elapsed_seconds": 8.141849994659424,
+    "flare_runtime": {
+        "exists": true,
+        "flare_root": "/home/binhan1/infer_FLARE",
+        "ok": true,
+        "python": {
+            "command": [
+                "/home/binhan1/fingerprint-edge-flare-venv/bin/python",
+                "-c",
+                "import json, sys\npayload={'python': sys.version.split()[0], 'executable': sys.executable}\ntry:\n import torch\n payload['torch']=torch.__version__\n payload['cuda_available']=bool(torch.cuda.is_available())\n payload['cuda_version']=getattr(torch.version, 'cuda', None)\n payload['cudnn_version']=torch.backends.cudnn.version()\nexcept Exception as exc:\n payload['torch_error']='{}: {}'.format(type(exc).__name__, exc)\nprint(json.dumps(payload, sort_keys=True))\n"
+            ],
+            "cuda_available": true,
+            "cuda_version": "10.2",
+            "cudnn_version": 8201,
+            "executable": "/home/binhan1/fingerprint-edge-flare-venv/bin/python",
+            "ok": true,
+            "python": "3.6.9",
+            "returncode": 0,
+            "stderr_tail": "",
+            "torch": "1.10.0"
+        },
+        "required_files": [
+            {
+                "exists": true,
+                "relative_path": "extract_VotingPose.py"
+            },
+            {
+                "exists": true,
+                "relative_path": "extract_FDD.py"
+            },
+            {
+                "exists": true,
+                "relative_path": "model_weights/VotingPose.pth"
+            },
+            {
+                "exists": true,
+                "relative_path": "model_weights/desc_model.pth.tar"
+            },
+            {
+                "exists": true,
+                "relative_path": "model_weights/desc_configs.yaml"
+            }
+        ]
+    },
+    "health": {
+        "checks": [
+            {
+                "name": "edge_store",
+                "ok": true
+            },
+            {
+                "name": "model_artifacts",
+                "ok": true
+            },
+            {
+                "name": "flare_files",
+                "ok": true
+            },
+            {
+                "name": "flare_python",
+                "ok": true
+            },
+            {
+                "name": "sensor_capture_ready",
+                "ok": true
+            }
+        ],
+        "failed_checks": [],
+        "status": "healthy"
+    },
+    "host": {
+        "disk": [
+            {
+                "free": 34116464640,
+                "path": "/",
+                "total": 62712213504,
+                "used": 25888083968
+            },
+            {
+                "free": 34116464640,
+                "path": "/home/binhan1",
+                "total": 62712213504,
+                "used": 25888083968
+            }
+        ],
+        "executable": "/usr/bin/python3.8",
+        "hostname": "binhan1-desktop",
+        "machine": "aarch64",
+        "memory": {
+            "mem_available": 2857705472,
+            "mem_total": 4148273152,
+            "swap_free": 1329303552,
+            "swap_total": 2074132480
+        },
+        "nvidia": {
+            "cuda_version": "CUDA Version 10.2.300",
+            "nv_tegra_release": "# R32 (release), REVISION: 7.1, GCID: 29818004, BOARD: t210ref, EABI: aarch64, DATE: Sat Feb 19 17:05:08 UTC 2022",
+            "trtexec": "/usr/src/tensorrt/bin/trtexec"
+        },
+        "platform": "Linux-4.9.253-tegra-aarch64-with-glibc2.27",
+        "python": "3.8.0",
+        "release": "4.9.253-tegra",
+        "system": "Linux",
+        "uptime_seconds": 907.67
+    },
+    "mode": "online_managed",
+    "model_artifacts": {
+        "artifact_dir": "/home/binhan1/fingerprint-edge-artifacts/flare-onnx-v0",
+        "benchmark": null,
+        "error": null,
+        "exists": true,
+        "list": {
+            "artifact_count": 7,
+            "artifact_dir": "/home/binhan1/fingerprint-edge-artifacts/flare-onnx-v0",
+            "artifacts": [
+                {
+                    "bytes": 221690164,
+                    "kind": "tensorrt_engine",
+                    "relative_path": "engines/flare_fdd_embedding.fp16.engine",
+                    "sha256": "e91a3e56b319a25fb9b619d21096da4feb3370f30803e68c4241154e1ad4cd57"
+                },
+                {
+                    "bytes": 71998649,
+                    "kind": "tensorrt_engine",
+                    "relative_path": "engines/flare_votingpose_head.fp16.engine",
+                    "sha256": "f1c40ac71555ba0a081ff0f886372137d5382b2286cb37dc10dd84999b2d54db"
+                },
+                {
+                    "bytes": 2491,
+                    "kind": "metadata",
+                    "relative_path": "export_report.json",
+                    "sha256": "5d4c1faf43025a112050634058904ada8d244b11359278f31413eb1ffff19f89"
+                },
+                {
+                    "bytes": 43751633,
+                    "kind": "onnx_dynamic_int8",
+                    "relative_path": "flare_fdd_embedding.dynamic_int8.onnx",
+                    "sha256": "25a0591d794f0f4a6dafaf9c4cccd2eaf475e7006c75cd37ea971ce4bd3f98a2"
+                },
+                {
+                    "bytes": 172710652,
+                    "kind": "onnx",
+                    "relative_path": "flare_fdd_embedding.onnx",
+                    "sha256": "3abd1020916ce5a3902258f456f6f6fa715691e49710670047b47e6f43a19d80"
+                },
+                {
+                    "bytes": 16354820,
+                    "kind": "onnx_dynamic_int8",
+                    "relative_path": "flare_votingpose_head.dynamic_int8.onnx",
+                    "sha256": "6c05918a83403eeec3c9a47fe19cb4d6a16ed795abb418c61de58e6b14aff364"
+                },
+                {
+                    "bytes": 56792349,
+                    "kind": "onnx",
+                    "relative_path": "flare_votingpose_head.onnx",
+                    "sha256": "d9778916dd2e9cd4f7cbd880843464ef8d8bbef7190871c924b8e7b03221c3ee"
+                }
+            ],
+            "kind_counts": {
+                "metadata": 1,
+                "onnx": 2,
+                "onnx_dynamic_int8": 2,
+                "tensorrt_engine": 2
+            },
+            "manifest": "/home/binhan1/fingerprint-edge-artifacts/flare-onnx-v0/model_manifest.json",
+            "model_family": "FLARE",
+            "runtime": "onnx+tensorrt",
+            "schema_version": 1,
+            "total_bytes": 583300758
+        },
+        "manifest": "/home/binhan1/fingerprint-edge-artifacts/flare-onnx-v0/model_manifest.json",
+        "ok": true,
+        "validation": {
+            "artifact_dir": "/home/binhan1/fingerprint-edge-artifacts/flare-onnx-v0",
+            "checked": 7,
+            "manifest": "/home/binhan1/fingerprint-edge-artifacts/flare-onnx-v0/model_manifest.json",
+            "ok": true,
+            "results": [
+                {
+                    "bytes_ok": true,
+                    "exists": true,
+                    "kind": "tensorrt_engine",
+                    "ok": true,
+                    "relative_path": "engines/flare_fdd_embedding.fp16.engine",
+                    "sha256_ok": true
+                },
+                {
+                    "bytes_ok": true,
+                    "exists": true,
+                    "kind": "tensorrt_engine",
+                    "ok": true,
+                    "relative_path": "engines/flare_votingpose_head.fp16.engine",
+                    "sha256_ok": true
+                },
+                {
+                    "bytes_ok": true,
+                    "exists": true,
+                    "kind": "metadata",
+                    "ok": true,
+                    "relative_path": "export_report.json",
+                    "sha256_ok": true
+                },
+                {
+                    "bytes_ok": true,
+                    "exists": true,
+                    "kind": "onnx_dynamic_int8",
+                    "ok": true,
+                    "relative_path": "flare_fdd_embedding.dynamic_int8.onnx",
+                    "sha256_ok": true
+                },
+                {
+                    "bytes_ok": true,
+                    "exists": true,
+                    "kind": "onnx",
+                    "ok": true,
+                    "relative_path": "flare_fdd_embedding.onnx",
+                    "sha256_ok": true
+                },
+                {
+                    "bytes_ok": true,
+                    "exists": true,
+                    "kind": "onnx_dynamic_int8",
+                    "ok": true,
+                    "relative_path": "flare_votingpose_head.dynamic_int8.onnx",
+                    "sha256_ok": true
+                },
+                {
+                    "bytes_ok": true,
+                    "exists": true,
+                    "kind": "onnx",
+                    "ok": true,
+                    "relative_path": "flare_votingpose_head.onnx",
+                    "sha256_ok": true
+                }
+            ]
+        }
+    },
+    "paths": {
+        "artifact_dir": "/home/binhan1/fingerprint-edge-artifacts/flare-onnx-v0",
+        "flare_root": "/home/binhan1/infer_FLARE",
+        "state_dir": "/home/binhan1/fingerprint-edge-state-runtime-check"
+    },
+    "schema_version": 1,
+    "sensor": {
+        "blockers": [],
+        "devices": [
+            {
+                "matches": [
+                    "bus 001 device 005: id 113f:1500"
+                ],
+                "name": "IBScan FIVE-0",
+                "present": true,
+                "product_id": "1500",
+                "vendor_id": "113f"
+            },
+            {
+                "matches": [],
+                "name": "Legacy USB fingerprint sensor",
+                "present": false,
+                "product_id": "5720",
+                "vendor_id": "0483"
+            }
+        ],
+        "environment": {
+            "IBSCAN_LIB_DIR": null,
+            "LD_LIBRARY_PATH": null,
+            "MDGT_IBSCAN_LIB_DIR": "/opt/IBScanUltimate/lib"
+        },
+        "libraries": {
+            "libIBScanNFIQ2.so": {
+                "error": null,
+                "loadable": true,
+                "path": "/opt/IBScanUltimate/lib/libIBScanNFIQ2.so",
+                "present": true
+            },
+            "libIBScanUltimate.so": {
+                "error": null,
+                "loadable": true,
+                "path": "/opt/IBScanUltimate/lib/libIBScanUltimate.so",
+                "present": true
+            }
+        },
+        "library_dirs": [
+            "/opt/IBScanUltimate/lib",
+            "/usr/lib",
+            "/usr/local/lib",
+            "/usr/lib/aarch64-linux-gnu",
+            "/opt/IBScanUltimate/lib/aarch64-linux-gnu"
+        ],
+        "lsusb": [
+            "Bus 002 Device 002: ID 0bda:0411 Realtek Semiconductor Corp.",
+            "Bus 002 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub",
+            "Bus 001 Device 005: ID 113f:1500",
+            "Bus 001 Device 003: ID 1d57:fa60 Xenta",
+            "Bus 001 Device 004: ID 3554:fa09",
+            "Bus 001 Device 002: ID 0bda:5411 Realtek Semiconductor Corp.",
+            "Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub"
+        ],
+        "next_action": "Sensor runtime appears capture-ready. Run the IBScan capture command.",
+        "ready_for_capture": true,
+        "udev_rules": {
+            "covered_devices": [
+                "0483:5720",
+                "113f:1500"
+            ],
+            "expected_devices": [
+                "113f:1500",
+                "0483:5720"
+            ],
+            "installed": true,
+            "paths": [
+                {
+                    "covered_devices": [
+                        "113f:1500",
+                        "0483:5720"
+                    ],
+                    "error": null,
+                    "path": "/etc/udev/rules.d/99-fingerprint.rules",
+                    "present": true
+                },
+                {
+                    "covered_devices": [],
+                    "error": null,
+                    "path": "/lib/udev/rules.d/99-fingerprint.rules",
+                    "present": false
+                }
+            ]
+        },
+        "usb_diagnostics": {
+            "has_enumeration_errors": false,
+            "recent_usb_errors": [],
+            "recent_usb_logs": [
+                "[    1.827069] usb 2-1: usb_suspend_both: status 0",
+                "[    1.827241] usb usb2: usb_suspend_both: status 0",
+                "[    1.831074] usb 1-2.2: new full-speed USB device number 3 using tegra-xusb",
+                "[    1.854766] usb 1-2.2: New USB device found, idVendor=1d57, idProduct=fa60",
+                "[    1.854771] usb 1-2.2: New USB device strings: Mfr=1, Product=2, SerialNumber=3",
+                "[    1.854775] usb 1-2.2: Product: 2.4G Wireless Device",
+                "[    1.854778] usb 1-2.2: Manufacturer: LXDDZ",
+                "[    1.854781] usb 1-2.2: SerialNumber: LXD-001",
+                "[    1.858884] input: LXDDZ 2.4G Wireless Device as /devices/70090000.xusb/usb1/1-2/1-2.2/1-2.2:1.0/0003:1D57:FA60.0001/input/input2",
+                "[    1.915596] hid-generic 0003:1D57:FA60.0001: input,hidraw0: USB HID v11.01 Keyboard [LXDDZ 2.4G Wireless Device] on usb-70090000.xusb-2.2/input0",
+                "[    1.917743] input: LXDDZ 2.4G Wireless Device as /devices/70090000.xusb/usb1/1-2/1-2.2/1-2.2:1.1/0003:1D57:FA60.0002/input/input3",
+                "[    1.918074] hid-generic 0003:1D57:FA60.0002: input,hidraw1: USB HID v11.01 Mouse [LXDDZ 2.4G Wireless Device] on usb-70090000.xusb-2.2/input1",
+                "[    1.928103] input: LXDDZ 2.4G Wireless Device as /devices/70090000.xusb/usb1/1-2/1-2.2/1-2.2:1.2/0003:1D57:FA60.0003/input/input4",
+                "[    1.987262] hid-generic 0003:1D57:FA60.0003: input,hidraw2: USB HID v11.01 Device [LXDDZ 2.4G Wireless Device] on usb-70090000.xusb-2.2/input2",
+                "[    1.988906] input: LXDDZ 2.4G Wireless Device as /devices/70090000.xusb/usb1/1-2/1-2.2/1-2.2:1.3/0003:1D57:FA60.0004/input/input5",
+                "[    2.047434] hid-generic 0003:1D57:FA60.0004: input,hidraw3: USB HID v11.01 Keyboard [LXDDZ 2.4G Wireless Device] on usb-70090000.xusb-2.2/input3",
+                "[    2.435443] usb 1-2.1: new full-speed USB device number 4 using tegra-xusb",
+                "[    2.461647] usb 1-2.1: New USB device found, idVendor=3554, idProduct=fa09",
+                "[    2.461652] usb 1-2.1: New USB device strings: Mfr=1, Product=2, SerialNumber=0",
+                "[    2.461656] usb 1-2.1: Product: 2.4G Wireless Receiver",
+                "[    2.461659] usb 1-2.1: Manufacturer: Compx",
+                "[    2.463981] input: Compx 2.4G Wireless Receiver as /devices/70090000.xusb/usb1/1-2/1-2.1/1-2.1:1.0/0003:3554:FA09.0005/input/input6",
+                "[    2.523431] hid-generic 0003:3554:FA09.0005: input,hidraw4: USB HID v1.11 Keyboard [Compx 2.4G Wireless Receiver] on usb-70090000.xusb-2.1/input0",
+                "[    2.526202] input: Compx 2.4G Wireless Receiver as /devices/70090000.xusb/usb1/1-2/1-2.1/1-2.1:1.1/0003:3554:FA09.0006/input/input7",
+                "[    2.583384] hid-generic 0003:3554:FA09.0006: input,hidraw5: USB HID v1.11 Keyboard [Compx 2.4G Wireless Receiver] on usb-70090000.xusb-2.1/input1",
+                "[    2.811068] usb 1-2.3: new high-speed USB device number 5 using tegra-xusb",
+                "[    2.832092] usb 1-2.3: New USB device found, idVendor=113f, idProduct=1500",
+                "[    2.832099] usb 1-2.3: New USB device strings: Mfr=1, Product=2, SerialNumber=3",
+                "[    2.832103] usb 1-2.3: Product: IB FIVE0 SCANNER",
+                "[    2.832107] usb 1-2.3: Manufacturer: Integrated Biometrics",
+                "[    2.832129] usb 1-2.3: SerialNumber: \u959c\u9595\u9293\u9588\u9595\ua5ee\ua5a5\ua5a5\ua5a5\ua5a5\ua5a5\ua5a5\ua5a5\ua5a5\ua5a5\ucbec\uc0d1\ud7c2\ud1c4\uc1c0\ue785\ucacc\uc0c8\ud7d1\uc6cc\ua5d6\ua5a5\ua5a5\ua5a5\ua5a5\ua5a5\u8b94",
+                "[    4.737968] usb0: HOST MAC 92:45:cd:f8:f8:b6",
+                "[    4.737998] usb0: MAC 92:45:cd:f8:f8:b7",
+                "[    4.766558] l4tbr0: port 2(usb0) entered blocking state",
+                "[    4.766564] l4tbr0: port 2(usb0) entered disabled state",
+                "[    4.767988] device usb0 entered promiscuous mode",
+                "[    4.779172] IPv6: ADDRCONF(NETDEV_UP): usb0: link is not ready",
+                "[   31.865570] vdd-usb-vbus: disabling",
+                "[   31.865601] vdd-usb-vbus2: disabling",
+                "[   31.866349] vdd-usb-hub-en: disabling"
+            ]
+        }
+    }
+}

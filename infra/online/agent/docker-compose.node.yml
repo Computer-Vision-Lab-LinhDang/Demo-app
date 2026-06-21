@@ -1,0 +1,25 @@
+services:
+  edge-agent:
+    image: fingerprint/edge-agent:ubuntu22.04-cuda
+    restart: unless-stopped
+    network_mode: host
+    privileged: true
+    environment:
+      NODE_ID: ${NODE_ID}
+      NODE_ROLES: ${NODE_ROLES:-sensor,compute,offline_ui}
+      SERVER_URL: ${SERVER_URL:-http://127.0.0.1:8080}
+      MQTT_URL: ${MQTT_URL:-mqtt://127.0.0.1:1883}
+      MINIO_ENDPOINT: ${MINIO_ENDPOINT:-http://127.0.0.1:9000}
+      DVC_REMOTE: ${DVC_REMOTE:-minio}
+      SENSOR_DRIVER_ID: ${SENSOR_DRIVER_ID:-ibscan-ultimate-4.3.0-arm64}
+      ACTIVE_MATCH_MODEL_ID: ${ACTIVE_MATCH_MODEL_ID:-flare-mdgtv2-trt-fp16-v1}
+      ACTIVE_PAD_MODEL_ID: ${ACTIVE_PAD_MODEL_ID:-omfr-pad-trt-fp16-v1}
+    volumes:
+      - /dev/bus/usb:/dev/bus/usb
+      - edge-agent-state:/var/lib/fingerprint-edge
+      - edge-agent-dvc:/workspace/dvc
+    command: ["fingerprint-edge", "online-qc"]
+
+volumes:
+  edge-agent-state:
+  edge-agent-dvc:

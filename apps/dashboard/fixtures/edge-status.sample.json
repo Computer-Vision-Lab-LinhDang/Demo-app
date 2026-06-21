@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "collected_at": 1781424052.7143223,
+  "device_id": "binhan1-desktop",
+  "mode": "online_managed",
+  "health": {
+    "status": "healthy",
+    "failed_checks": [],
+    "checks": [
+      { "name": "edge_store", "ok": true },
+      { "name": "model_artifacts", "ok": true },
+      { "name": "flare_files", "ok": true },
+      { "name": "flare_python", "ok": true },
+      { "name": "sensor_capture_ready", "ok": true }
+    ]
+  },
+  "host": {
+    "hostname": "binhan1-desktop",
+    "system": "Linux",
+    "release": "4.9.253-tegra",
+    "machine": "aarch64",
+    "python": "3.8.0",
+    "platform": "Linux-4.9.253-tegra-aarch64-with-glibc2.27",
+    "memory": {
+      "mem_total": 4156661760,
+      "mem_available": 3302289408,
+      "swap_total": 2078326784,
+      "swap_free": 1218564096
+    },
+    "disk": [
+      {
+        "path": "/",
+        "total": 62712213504,
+        "used": 25837588480,
+        "free": 34166960128
+      }
+    ],
+    "nvidia": {
+      "cuda_version": "CUDA Version 10.2.300",
+      "trtexec": "/usr/src/tensorrt/bin/trtexec"
+    }
+  },
+  "edge_store": {
+    "ok": true,
+    "state_dir": "/home/binhan1/fingerprint-edge-state-acceptance",
+    "db_path": "/home/binhan1/fingerprint-edge-state-acceptance/edge_store.sqlite3",
+    "enrollment_count": 1,
+    "subjects": 1,
+    "fingers": 1
+  },
+  "model_artifacts": {
+    "ok": true,
+    "artifact_dir": "/home/binhan1/fingerprint-edge-artifacts/flare-onnx-v0",
+    "validation": { "ok": true, "checked": 7 },
+    "list": {
+      "runtime": "onnx+tensorrt",
+      "artifact_count": 7,
+      "kind_counts": {
+        "metadata": 1,
+        "onnx": 2,
+        "onnx_dynamic_int8": 2,
+        "tensorrt_engine": 2
+      },
+      "artifacts": [
+        {
+          "kind": "tensorrt_engine",
+          "relative_path": "engines/flare_fdd_embedding.fp16.engine",
+          "bytes": 221690164,
+          "sha256": "e91a3e56b319a25fb9b619d21096da4feb3370f30803e68c4241154e1ad4cd57"
+        },
+        {
+          "kind": "tensorrt_engine",
+          "relative_path": "engines/flare_votingpose_head.fp16.engine",
+          "bytes": 71998649,
+          "sha256": "f1c40ac71555ba0a081ff0f886372137d5382b2286cb37dc10dd84999b2d54db"
+        }
+      ]
+    }
+  },
+  "flare_runtime": {
+    "ok": true,
+    "flare_root": "/home/binhan1/infer_FLARE",
+    "python": {
+      "ok": true,
+      "python": "3.6.9",
+      "torch": "1.10.0",
+      "cuda_available": true,
+      "cuda_version": "10.2",
+      "cudnn_version": 8201
+    }
+  },
+  "sensor": {
+    "ready_for_capture": true,
+    "blockers": [],
+    "next_action": "Sensor runtime appears capture-ready. Run the IBScan capture command.",
+    "devices": [
+      {
+        "name": "IBScan FIVE-0",
+        "vendor_id": "113f",
+        "product_id": "1500",
+        "present": true,
+        "matches": ["bus 001 device 007: id 113f:1500"]
+      }
+    ],
+    "libraries": {
+      "libIBScanUltimate.so": {
+        "present": true,
+        "loadable": true,
+        "path": "/opt/IBScanUltimate/lib/libIBScanUltimate.so"
+      },
+      "libIBScanNFIQ2.so": {
+        "present": true,
+        "loadable": true,
+        "path": "/opt/IBScanUltimate/lib/libIBScanNFIQ2.so"
+      }
+    },
+    "udev_rules": {
+      "installed": true,
+      "covered_devices": ["0483:5720", "113f:1500"]
+    },
+    "usb_diagnostics": {
+      "has_enumeration_errors": false,
+      "recent_usb_errors": []
+    }
+  }
+}

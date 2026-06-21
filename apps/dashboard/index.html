@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fingerprint Edge Dashboard</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Primary navigation">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">FE</div>
+          <div>
+            <div class="brand-title">Fingerprint Edge</div>
+            <div class="brand-subtitle">Control Dashboard</div>
+          </div>
+        </div>
+        <nav class="nav-list">
+          <button class="nav-item active" data-view="overview" type="button">Overview</button>
+          <button class="nav-item" data-view="fleet" type="button">Fleet</button>
+          <button class="nav-item" data-view="device" type="button">Device</button>
+          <button class="nav-item" data-view="deployments" type="button">Deployments</button>
+          <button class="nav-item" data-view="events" type="button">Events</button>
+        </nav>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <h1 id="page-title">Overview</h1>
+            <p id="page-subtitle">Fleet health, runtime readiness, and recent activity.</p>
+          </div>
+          <div class="topbar-actions">
+            <label class="file-button">
+              Import Status JSON
+              <input id="status-file" type="file" accept="application/json,.json" />
+            </label>
+            <button id="use-sample" class="secondary-button" type="button">Sample</button>
+          </div>
+        </header>
+
+        <section id="status-banner" class="status-banner"></section>
+
+        <section id="overview" class="view active">
+          <div class="metric-grid">
+            <article class="metric-card">
+              <span class="metric-label">Device Health</span>
+              <strong id="metric-health">-</strong>
+              <span id="metric-failed" class="metric-note">-</span>
+            </article>
+            <article class="metric-card">
+              <span class="metric-label">Sensor</span>
+              <strong id="metric-sensor">-</strong>
+              <span id="metric-sensor-note" class="metric-note">-</span>
+            </article>
+            <article class="metric-card">
+              <span class="metric-label">Model Artifacts</span>
+              <strong id="metric-artifacts">-</strong>
+              <span id="metric-artifacts-note" class="metric-note">-</span>
+            </article>
+            <article class="metric-card">
+              <span class="metric-label">Runtime</span>
+              <strong id="metric-runtime">-</strong>
+              <span id="metric-runtime-note" class="metric-note">-</span>
+            </article>
+          </div>
+
+          <div class="split-grid">
+            <section class="panel">
+              <div class="panel-header">
+                <h2>Health Checklist</h2>
+              </div>
+              <div id="health-checks" class="check-list"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-header">
+                <h2>Host Resources</h2>
+              </div>
+              <div id="host-resources" class="resource-list"></div>
+            </section>
+          </div>
+
+          <section class="panel">
+            <div class="panel-header">
+              <h2>Pipeline Readiness</h2>
+            </div>
+            <div id="pipeline-readiness" class="timeline"></div>
+          </section>
+        </section>
+
+        <section id="fleet" class="view">
+          <section class="panel">
+            <div class="panel-header">
+              <h2>Managed Jetsons</h2>
+              <span class="panel-note">Read-only MVP from heartbeat JSON</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Health</th>
+                    <th>Device</th>
+                    <th>Mode</th>
+                    <th>Sensor</th>
+                    <th>Model Runtime</th>
+                    <th>Enrollments</th>
+                    <th>Heartbeat</th>
+                  </tr>
+                </thead>
+                <tbody id="fleet-table"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <section id="device" class="view">
+          <div class="split-grid device-layout">
+            <section class="panel">
+              <div class="panel-header">
+                <h2>Device Detail</h2>
+              </div>
+              <dl id="device-detail" class="kv-list"></dl>
+            </section>
+            <section class="panel">
+              <div class="panel-header">
+                <h2>Sensor Runtime</h2>
+              </div>
+              <dl id="sensor-detail" class="kv-list"></dl>
+            </section>
+          </div>
+
+          <section class="panel">
+            <div class="panel-header">
+              <h2>Artifacts</h2>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Kind</th>
+                    <th>Path</th>
+                    <th>Bytes</th>
+                    <th>SHA256</th>
+                  </tr>
+                </thead>
+                <tbody id="artifact-table"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <section id="deployments" class="view">
+          <section class="panel">
+            <div class="panel-header">
+              <h2>Deployment Controls</h2>
+              <span class="panel-note">Mutation actions are intentionally disabled in this MVP.</span>
+            </div>
+            <div class="deployment-grid">
+              <article>
+                <h3>Active Model Set</h3>
+                <p id="active-model-set">-</p>
+              </article>
+              <article>
+                <h3>Sensor Runtime</h3>
+                <p id="active-sensor-runtime">-</p>
+              </article>
+              <article>
+                <h3>Rollback Policy</h3>
+                <p>Pointer-based rollback to previous known-good runtime.</p>
+              </article>
+            </div>
+          </section>
+        </section>
+
+        <section id="events" class="view">
+          <section class="panel">
+            <div class="panel-header">
+              <h2>Recent Events</h2>
+              <span class="panel-note">Fixture-level events until server API is implemented.</span>
+            </div>
+            <div id="events-list" class="event-list"></div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,64 @@
+{
+  "artifacts": [
+    {
+      "bytes": 43358983,
+      "kind": "onnx_dynamic_int8",
+      "relative_path": "dmd_embedding.dynamic_int8.onnx",
+      "sha256": "f538b25c2dcaab83998417368df2b782d46c9b713f115be074ef0f551f33882f"
+    },
+    {
+      "bytes": 172317872,
+      "kind": "onnx",
+      "relative_path": "dmd_embedding.onnx",
+      "sha256": "0dbaf18f6c661d5c1e4561ef7fa86a7aaa1946a194fc69cb1070c43ec30c1e9c"
+    },
+    {
+      "bytes": 43089739,
+      "kind": "onnx_dynamic_int8",
+      "relative_path": "dmd_feature_embedding.dynamic_int8.onnx",
+      "sha256": "736a9d99bc94a0ba0a2162b91014fe00e5a8a4030ccf7db93031ae1245bec69f"
+    },
+    {
+      "bytes": 171264142,
+      "kind": "onnx",
+      "relative_path": "dmd_feature_embedding.onnx",
+      "sha256": "32634c1804553c10a537a3601c05f3cd80e2d2a25df0f6683095d1609d33d6ff"
+    },
+    {
+      "bytes": 2090,
+      "kind": "metadata",
+      "relative_path": "export_report.json",
+      "sha256": "cead95130456a2342674ebdf20d3259f6dacd7bd1d779611adb76182f55c1adf"
+    }
+  ],
+  "exports": [
+    {
+      "bytes": 171264142,
+      "check": "not_checked",
+      "dynamic_int8_onnx": "/home/linhdang/workspace2/fingerprint-edge-platform/artifacts/dmd-trt-v0/dmd_feature_embedding.dynamic_int8.onnx",
+      "export_seconds": 3.752779006958008,
+      "max_abs_diff": null,
+      "name": "dmd_feature_embedding",
+      "onnx": "/home/linhdang/workspace2/fingerprint-edge-platform/artifacts/dmd-trt-v0/dmd_feature_embedding.onnx",
+      "sha256": "32634c1804553c10a537a3601c05f3cd80e2d2a25df0f6683095d1609d33d6ff",
+      "torch_forward_seconds": 0.03448343276977539
+    }
+  ],
+  "model_family": "DMD",
+  "runtime": "onnx+tensorrt",
+  "schema_version": 1,
+  "source": {
+    "checkpoint": "/home/linhdang/workspace2/DMD/logs/DMD/best_model.pth.tar",
+    "config": "/home/linhdang/workspace2/DMD/DMD.yaml",
+    "dmd_root": "/home/linhdang/workspace2/DMD",
+    "feature_only": true,
+    "input_shape": [
+      1,
+      1,
+      128,
+      128
+    ],
+    "normalize_embedding": true,
+    "opset": 17
+  }
+}
