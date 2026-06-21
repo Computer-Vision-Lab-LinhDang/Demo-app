@@ -1,8 +1,85 @@
+# Python caches and bytecode
 __pycache__/
 *.py[cod]
+*$py.class
+
+# Python packaging and build output
+.Python
+.eggs/
+*.egg-info/
+build/
+dist/
+pip-wheel-metadata/
+
+# Test, lint, and type-check caches
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+.tox/
+.nox/
+
+# Virtual environments
 .venv/
+venv/
+env/
+ENV/
+
+# Local environment files
+.env
+.env.*
+!.env.example
+!*.env.example
+
+# Local runtime state and generated capture data
 edge-state/
+fingerprint-edge-state*/
+fingerprint-edge-sensor-captures*/
+fingerprint-flare-work*/
 flare-work/
+raw_samples/
+enhanced_images/
+embeddings/
+gallery_cache/
+*.sqlite
+*.sqlite3
+*.db
+*.db-*
+
+# Logs and process files
+logs/
+*.log
+*.jsonl
+*.pid
+
+# Generated runtime/model outputs
+*.engine
+*.plan
+*.trt
+*.cache
+
+# DVC local cache
+.dvc/cache/
+.dvc/tmp/
+
+# Frontend dependencies and build caches
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.parcel-cache/
+.vite/
+
+# Docker Compose local overrides
+docker-compose.override.yml
+compose.override.yml
+
+# Editor and OS noise
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
